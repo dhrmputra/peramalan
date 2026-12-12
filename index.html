@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Foresight — Peramalan Penjualan Menu</title>
-<meta name="claude:search" content="Halaman peramalan penjualan harian per menu. Unggah CSV (Tanggal, Menu, Qty), lalu Fuzzy Time Series Adaptif Lag-7 memilih parameter dan memprediksi sesuai jumlah hari yang dipilih, dengan grafik serta evaluasi MSE, MAE, dan MAPE. Mirip dashboard forecasting sederhana.">
+<meta name="claude:search" content="Halaman peramalan penjualan harian per menu. Unggah CSV (Tanggal, Menu, Qty), lalu Fuzzy Time Series Adaptif memilih parameter dan memprediksi sesuai jumlah hari yang dipilih, dengan grafik serta evaluasi MSE, MAE, dan MAPE. Mirip dashboard forecasting sederhana.">
 <style>
 :root{--bg:#fff;--card:#fff;--ink:#13201e;--mut:#52615e;--line:#e3e9e7;--acc:#0b7a6e;--on:#fff;--hot:#d9822b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 
@@ -59,7 +59,7 @@ footer{padding:40px 0}
 <header class="hero">
 <div class="eyebrow">Peramalan penjualan menu</div>
 <h1>Unggah CSV. Lihat penjualan hari-hari berikutnya.</h1>
-<p class="lead">Model Fuzzy Time Series Adaptif Lag-7 sudah tertanam di halaman ini. Unggah data penjualan harian, lalu peramalan per menu, grafik, dan evaluasi error muncul otomatis. Data tidak dikirim ke server.</p>
+<p class="lead">Model Fuzzy Time Series Adaptif sudah tertanam di halaman ini. Unggah data penjualan harian, lalu peramalan per menu, grafik, dan evaluasi error muncul otomatis. Data tidak dikirim ke server.</p>
 <a class="btn p" href="#tool">Mulai meramal</a>
 </header>
 <div class="steps">
@@ -106,7 +106,7 @@ const p2=n=>String(n).padStart(2,'0');
 const dd=t=>{const d=new Date(t);return p2(d.getUTCDate())+'/'+p2(d.getUTCMonth()+1)+'/'+d.getUTCFullYear()};
 let R=null,seq=0;
 
-//CORE — FTS Adaptif Lag-7 (sama dengan notebook)
+//CORE — FTS Adaptif (sama dengan notebook)
 // Kandidat: [w, n, window (0 = semua data), sh, pakai median MAPE]
 const CAND=[];
 for(const w of[14,28,56])for(const n of[5,9])for(const win of[90,180,0])for(const sh of[3,10])for(const med of[false,true])CAND.push([w,n,win,sh,med]);
