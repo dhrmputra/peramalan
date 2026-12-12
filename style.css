@@ -17,7 +17,7 @@
       :root:not([data-theme="light"]) {
         --bg: #0c1413;
         --card: #131f1e;
-        --ink: #e8efed;
+        --ink: #0000;
         --mut: #92a4a1;
         --line: #233432;
         --acc: #3cc8b6;
@@ -30,7 +30,7 @@
     :root[data-theme="dark"] {
       --bg: #0c1413;
       --card: #131f1e;
-      --ink: #e8efed;
+      --ink: #0000;
       --mut: #92a4a1;
       --line: #233432;
       --acc: #3cc8b6;
