@@ -89,7 +89,7 @@ footer{padding:40px 0}
 </div>
 <div class="card"><h3>Rekap peramalan (Qty)</h3><div class="tw" id="t1"></div></div>
 <div class="card"><h3>Ringkasan dan evaluasi per menu</h3><div class="tw" id="t2"></div>
-<p class="st">Parameter dipilih dari MAPE validasi terendah di dalam 80% data awal. Pengujian memakai 20% data terakhir per blok 7 hari. MAPE: di bawah 10% sangat baik, di bawah 20% baik, di bawah 50% cukup baik.</p></div>
+<p class="st">Parameter dipilih dari MAPE validasi terendah di dalam 80% data awal; data pengujian tidak ikut memilih parameter. Pengujian memakai 20% data terakhir per blok 7 hari. MAPE mengabaikan hari dengan Qty aktual nol, sedangkan MAE dan MSE memakai semua hari. Evaluasi memakai prediksi desimal; tabel peramalan dibulatkan. Evaluasi berlaku untuk horizon 1–7 hari; setelah itu model memakai prediksi sebagai histori dan belum diuji. MAPE: di bawah 10% sangat baik, di bawah 20% baik, di bawah 50% cukup baik.</p></div>
 </div>
 </section>
 <footer class="st">File diproses lokal di browser dan tidak pernah diunggah.</footer>
@@ -236,7 +236,7 @@ function go(){
   M.forEach(m=>m.f=forecastFTS(m.q,m.days,m.fit,H));
   const dates=Array.from({length:H},(_,i)=>last+(i+1)*864e5);
   const th=a=>'<tr>'+a.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr>',tr=a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
-  const cat=v=>isNaN(v)?'—':v<10?'Sangat Baik':v<20?'Baik':v<50?'Cukup Baik':'Buruk';
+  const cat=v=>isNaN(v)?'Tidak terdefinisi':v<10?'Sangat Baik':v<20?'Baik':v<50?'Cukup Baik':'Buruk';
   const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
   const par=([w,n,win,sh,med])=>`(${w}, ${n}, ${win||'None'}, ${sh}, '${med?'mape':'mean'}')`;
   $('#kpis').innerHTML=[['Menu dianalisis',M.length],['Data historis',dd(first)+' – '+dd(last)],['Periode peramalan',dd(dates[0])+' – '+dd(dates[H-1])],['Rata-rata MAPE validasi',fmt(avg(M.map(m=>m.fit.val)),2)+'%'],['Rata-rata MAPE testing',fmt(avg(M.map(m=>m.fit.ev.mape)),2)+'%']].map(([a,b])=>`<div class="kpi"><small>${a}</small><b>${b}</b></div>`).join('');
